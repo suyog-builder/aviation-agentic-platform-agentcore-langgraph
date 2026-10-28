@@ -1,0 +1,16 @@
+{
+  "router_model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "reasoning_model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+  "fallback_model_id": "us.amazon.nova-pro-v1:0",
+  "prompt_version": "v3",
+  "max_tool_steps": 8,
+  "max_session_tokens": 200000,
+  "max_turn_cost_usd": 0.5,
+  "retrieval_top_k": 20,
+  "rerank_top_n": 6,
+  "grounding_threshold": 0.75,
+  "relevance_threshold": 0.6,
+  "enable_browser_tool": false,
+  "enable_code_interpreter": true,
+  "enable_semantic_cache": false
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "create_work_order",
+    "description": "Create a maintenance work order. Requires human approval. Use priority AOG only when the aircraft cannot dispatch.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "aircraft_reg": {"type": "string"},
+        "title": {"type": "string", "description": "Short title, e.g. 'Brake #3 worn to limit - replace per AMM 32-42-27'"},
+        "priority": {"type": "string", "enum": ["AOG", "URGENT", "ROUTINE"]},
+        "ata_chapter": {"type": "string", "description": "Two-digit ATA chapter, e.g. 32"},
+        "description": {"type": "string"},
+        "station": {"type": "string", "description": "IATA station code, e.g. BLR"}
+      },
+      "required": ["aircraft_reg", "title", "priority"]
+    }
+  },
+  {
+    "name": "add_work_order_note",
+    "description": "Add a work note to an existing work order. Requires human approval.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {"work_order_id": {"type": "string"}, "note": {"type": "string"}},
+      "required": ["work_order_id", "note"]
+    }
+  }
+]

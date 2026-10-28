@@ -1,0 +1,44 @@
+[
+  {
+    "name": "get_aircraft_status",
+    "description": "Current status of one aircraft: fleet type, serviceable/AOG status, station, last flight, total hours and cycles.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {"aircraft_reg": {"type": "string", "description": "Registration, e.g. VT-EXA"}},
+      "required": ["aircraft_reg"]
+    }
+  },
+  {
+    "name": "list_open_defects",
+    "description": "Open (deferred or pending) defects for one aircraft with ATA chapter, MEL item and due date.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {"aircraft_reg": {"type": "string", "description": "Registration, e.g. VT-EXA"}},
+      "required": ["aircraft_reg"]
+    }
+  },
+  {
+    "name": "get_mel_item",
+    "description": "Operator MEL item for a fleet: repair category, installed/required quantities and remarks.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "fleet_type": {"type": "string", "description": "ICAO type designator, e.g. A20N, B38M"},
+        "item": {"type": "string", "description": "MEL item number, e.g. 21-51-01"}
+      },
+      "required": ["fleet_type", "item"]
+    }
+  },
+  {
+    "name": "get_component_history",
+    "description": "Install/remove/shop-visit history of a serialised component.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "part_number": {"type": "string"},
+        "serial_number": {"type": "string"}
+      },
+      "required": ["part_number", "serial_number"]
+    }
+  }
+]

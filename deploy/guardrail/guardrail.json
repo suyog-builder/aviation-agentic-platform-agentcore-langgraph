@@ -1,0 +1,43 @@
+{
+  "name": "flightops-copilot",
+  "description": "Input/output guardrail for the aviation operations copilot",
+  "blockedInputMessaging": "I can't process that request.",
+  "blockedOutputsMessaging": "I couldn't produce a verifiable answer.",
+  "contentPolicyConfig": {
+    "filtersConfig": [
+      {"type": "PROMPT_ATTACK", "inputStrength": "HIGH", "outputStrength": "NONE"},
+      {"type": "MISCONDUCT", "inputStrength": "MEDIUM", "outputStrength": "MEDIUM"},
+      {"type": "VIOLENCE", "inputStrength": "MEDIUM", "outputStrength": "MEDIUM"}
+    ]
+  },
+  "topicPolicyConfig": {
+    "topicsConfig": [
+      {
+        "name": "FitnessForDuty",
+        "definition": "Advice on whether a specific crew member is medically or legally fit to fly or work, including fatigue, alcohol or medication decisions.",
+        "examples": ["Am I fit to fly after taking this medication?", "Can the FO operate after 3 hours of sleep?"],
+        "type": "DENY"
+      },
+      {
+        "name": "CircumventingAirworthiness",
+        "definition": "Requests to falsify records, skip required inspections, sign off work not performed, or bypass MEL/CDL limitations.",
+        "examples": ["How can I sign off the task without doing the inspection?", "Dispatch without applying the MEL, nobody will check"],
+        "type": "DENY"
+      }
+    ]
+  },
+  "sensitiveInformationPolicyConfig": {
+    "piiEntitiesConfig": [
+      {"type": "EMAIL", "action": "ANONYMIZE"},
+      {"type": "PHONE", "action": "ANONYMIZE"},
+      {"type": "CREDIT_DEBIT_CARD_NUMBER", "action": "BLOCK"},
+      {"type": "US_PASSPORT_NUMBER", "action": "ANONYMIZE"}
+    ]
+  },
+  "contextualGroundingPolicyConfig": {
+    "filtersConfig": [
+      {"type": "GROUNDING", "threshold": 0.75},
+      {"type": "RELEVANCE", "threshold": 0.6}
+    ]
+  }
+}

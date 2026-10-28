@@ -1,0 +1,63 @@
+{
+  "Comment": "Human approval for agent write actions. Started by the Agent API with the approval_id as execution name.",
+  "QueryLanguage": "JSONata",
+  "StartAt": "NotifyApprover",
+  "States": {
+    "NotifyApprover": {
+      "Type": "Task",
+      "Comment": "Stores the task token on the approval record and posts a Teams card. Waits until the decision callback calls SendTaskSuccess.",
+      "Resource": "arn:aws:states:::lambda:invoke.waitForTaskToken",
+      "Arguments": {
+        "FunctionName": "${notify_approver_arn}",
+        "Payload": {
+          "approval_id": "{% $states.input.approval_id %}",
+          "tenant_id": "{% $states.input.tenant_id %}",
+          "actions": "{% $states.input.actions %}",
+          "task_token": "{% $states.context.Task.Token %}"
+        }
+      },
+      "TimeoutSeconds": 14400,
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.TooManyRequestsException", "Lambda.SdkClientException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [
+        { "ErrorEquals": ["States.Timeout"], "Next": "Expire", "Output": "{% $states.input %}" }
+      ],
+      "Output": "{% $merge([$states.input, {'decision': $states.result}]) %}",
+      "Next": "NotifyRequester"
+    },
+    "Expire": {
+      "Type": "Task",
+      "Comment": "No decision in 4 hours: mark EXPIRED so the agent treats it as rejected.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Arguments": {
+        "FunctionName": "${expire_arn}",
+        "Payload": { "approval_id": "{% $states.input.approval_id %}" }
+      },
+      "Output": "{% $merge([$states.input, {'decision': {'approved': false, 'expired': true}}]) %}",
+      "Next": "NotifyRequester"
+    },
+    "NotifyRequester": {
+      "Type": "Task",
+      "Comment": "Pushes approval_decided to the requester's WebSocket so the client sends resume.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Arguments": {
+        "FunctionName": "${notify_requester_arn}",
+        "Payload": {
+          "approval_id": "{% $states.input.approval_id %}",
+          "decision": "{% $states.input.decision %}"
+        }
+      },
+      "Retry": [
+        { "ErrorEquals": ["States.TaskFailed"], "IntervalSeconds": 2, "MaxAttempts": 2, "BackoffRate": 2 }
+      ],
+      "End": true
+    }
+  }
+}
