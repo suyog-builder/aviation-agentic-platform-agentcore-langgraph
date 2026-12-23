@@ -1,4 +1,4 @@
-# Aviation Agentic Platform on AWS: Bedrock AgentCore + LangGraph
+# Aviation Agentic Platform on AWS: Bedrock AgentCore + LangGraph + LangChain
 
 A production-style reference implementation of an **AI copilot for airline maintenance and flight
 operations**. Engineers, maintenance controllers and pilots ask questions in plain English; the agent
@@ -148,3 +148,4 @@ trade-offs, what to avoid) and [docs/runbook.md](docs/runbook.md).
 ## License
 
 MIT
+
